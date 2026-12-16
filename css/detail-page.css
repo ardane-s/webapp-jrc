@@ -298,3 +298,27 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 560px) {
+  .detail-shell {
+    padding: 20px 16px 56px;
+  }
+
+  .detail-buy-row {
+    flex-wrap: wrap;
+  }
+
+  .detail-buy-row .btn--spice {
+    flex: 1 1 100%;
+    order: 3;
+  }
+
+  .detail-promises {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .detail-tabs {
+    padding: 18px 16px 22px;
+  }
+}

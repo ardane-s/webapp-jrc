@@ -633,10 +633,28 @@
   .admin-sidebar {
     border-right: none;
     border-bottom: 1px solid var(--jrc-border);
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .admin-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .admin-nav__btn {
+    width: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .admin-main {
     padding: 20px 16px 48px;
+  }
+
+  .admin-modal {
+    padding: 18px 16px;
   }
 
   .kpi-grid,

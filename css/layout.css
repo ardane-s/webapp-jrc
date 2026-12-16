@@ -55,7 +55,7 @@
 
 .brand__name {
   font-family: var(--font-serif);
-  font-size: 1.06rem;
+  font-size: clamp(0.84rem, 2.8vw, 1.06rem);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -63,15 +63,17 @@
   border-bottom: 1.5px solid var(--jrc-spice);
   padding-bottom: 3px;
   margin-bottom: 3px;
+  white-space: nowrap;
 }
 
 .brand__sub {
   font-family: var(--font-ui);
-  font-size: 0.62rem;
+  font-size: clamp(0.5rem, 1.7vw, 0.62rem);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--jrc-ink-soft);
+  white-space: nowrap;
 }
 
 /* Nav Links — Smooth & Snappy Animated Underline */
@@ -867,6 +869,11 @@
 }
 
 @media (max-width: 860px) {
+  .navbar-container {
+    padding: 0 18px;
+    gap: 12px;
+  }
+
   .nav-links,
   .nav-actions .nav-search,
   .account-pill__label {
@@ -880,6 +887,11 @@
   .menu-toggle {
     display: inline-flex;
   }
+
+  .mobile-drawer__links .nav-links__link {
+    padding: 10px 4px;
+    font-size: 0.94rem;
+  }
 }
 
 @media (max-width: 560px) {
@@ -888,8 +900,22 @@
     padding: 0 16px;
   }
 
+  .brand__crest {
+    width: 34px;
+    height: 34px;
+  }
+
+  .cart-drawer {
+    width: 100vw;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 26px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

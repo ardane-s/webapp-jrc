@@ -273,6 +273,18 @@
 @media (max-width: 960px) {
   .account-shell {
     grid-template-columns: 1fr;
+    padding: 20px 16px 48px;
+    gap: 20px;
+  }
+
+  .account-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+  }
+
+  .account-nav__btn {
+    white-space: nowrap;
   }
 
   .account-stats {
@@ -281,5 +293,15 @@
 
   .account-columns {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .account-stats {
+    grid-template-columns: 1fr;
+  }
+
+  #profileForm > div:first-child {
+    grid-template-columns: 1fr !important;
   }
 }

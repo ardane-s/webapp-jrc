@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <radialGradient id="slateC" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#2a2623"/>
+      <stop offset="100%" stop-color="#12100e"/>
+    </radialGradient>
+    <radialGradient id="chocoSpread" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#3c2214"/>
+      <stop offset="100%" stop-color="#1e0f08"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#slateC)"/>
+  <circle cx="300" cy="230" r="176" fill="#090807" opacity="0.45"/>
+  <circle cx="300" cy="222" r="172" fill="#f7f5f2"/>
+  <circle cx="300" cy="222" r="142" fill="none" stroke="#e4ded6" stroke-width="2"/>
+  <!-- Golden crust rim -->
+  <circle cx="300" cy="222" r="118" fill="#c9812f"/>
+  <!-- Rich glossy chocolate / crunchy / oreo spread -->
+  <circle cx="300" cy="222" r="106" fill="url(#chocoSpread)"/>
+  <!-- Crunchy / cheese / oreo crumbles -->
+  <g fill="#f5deb3" opacity="0.85">
+    <rect x="242" y="182" width="16" height="4" rx="2" transform="rotate(20 242 182)"/>
+    <rect x="312" y="168" width="18" height="4" rx="2" transform="rotate(-15 312 168)"/>
+    <rect x="274" y="220" width="20" height="4" rx="2" transform="rotate(8 274 220)"/>
+    <rect x="330" y="240" width="16" height="4" rx="2" transform="rotate(-25 330 240)"/>
+    <rect x="248" y="256" width="18" height="4" rx="2" transform="rotate(14 248 256)"/>
+  </g>
+</svg>

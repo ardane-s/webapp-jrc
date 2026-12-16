@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">
+  <defs>
+    <linearGradient id="linenBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3efe9"/>
+      <stop offset="100%" stop-color="#dfd8ce"/>
+    </linearGradient>
+    <linearGradient id="layerGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e9b25c"/>
+      <stop offset="50%" stop-color="#f6cf83"/>
+      <stop offset="100%" stop-color="#c98130"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#linenBg)"/>
+  <!-- Subtle linen stripes -->
+  <g stroke="#c6bdb1" stroke-width="3" opacity="0.35">
+    <line x1="0" y1="60" x2="640" y2="120"/>
+    <line x1="0" y1="150" x2="640" y2="210"/>
+    <line x1="0" y1="240" x2="640" y2="300"/>
+  </g>
+  <!-- Ceramic plate -->
+  <ellipse cx="320" cy="248" rx="205" ry="96" fill="#2b251f" opacity="0.16"/>
+  <ellipse cx="320" cy="236" rx="200" ry="90" fill="#ffffff" stroke="#e4ddd3" stroke-width="3"/>
+  <ellipse cx="320" cy="236" rx="154" ry="64" fill="none" stroke="#efe9e0" stroke-width="2"/>
+  <!-- Stacked warm golden Roti Canai layers -->
+  <ellipse cx="320" cy="238" rx="116" ry="34" fill="#c77b28"/>
+  <ellipse cx="320" cy="224" rx="114" ry="33" fill="url(#layerGold)"/>
+  <ellipse cx="320" cy="208" rx="110" ry="31" fill="#ba7022"/>
+  <ellipse cx="320" cy="194" rx="108" ry="30" fill="url(#layerGold)"/>
+  <ellipse cx="320" cy="178" rx="102" ry="29" fill="#c07323"/>
+  <ellipse cx="320" cy="165" rx="100" ry="28" fill="url(#layerGold)"/>
+  <!-- Melting butter pat & honey/ghee sheen on top -->
+  <path d="M286 154 L344 148 L354 166 L292 172 Z" fill="#fff0a6" stroke="#e5c35e" stroke-width="2"/>
+  <path d="M254 176 Q320 202 386 176" fill="none" stroke="#9b5416" stroke-width="3.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M264 206 Q320 226 376 206" fill="none" stroke="#fbe5b2" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+</svg>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — Juragan Roti Canai By Maryam Khadijah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/menu-page.css" />
+  <link rel="stylesheet" href="css/checkout-page.css" />
+  <link rel="stylesheet" href="css/admin-page.css" />
+</head>
+<body>
+  <!-- Strict Admin Role Gate -->
+  <section id="adminAccessGate" style="display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px;background:var(--jrc-paper);">
+    <div style="max-width:420px;width:100%;background:var(--jrc-white);border:1px solid var(--jrc-border);border-radius:18px;padding:28px;text-align:center;">
+      <img src="assets/images/jrc-logo.svg" alt="Juragan Roti Canai" style="width:68px;height:68px;margin:0 auto 14px;" />
+      <h1 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.55rem;">Akses Panel Admin</h1>
+      <p style="margin:0 0 20px;font-size:0.86rem;color:var(--jrc-ink-muted);">
+        Silakan masuk menggunakan akun Admin untuk mengelola pesanan, katalog menu, promo, pelanggan, dan pengaturan toko.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a href="login.html?redirect=admin.html" class="btn btn--spice">Masuk di Halaman Login</a>
+        <a href="index.html" class="btn btn--outline">&larr; Kembali ke Beranda</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="admin-layout" id="adminWorkspace" style="display:none;">
+    <aside class="admin-sidebar">
+      <div>
+        <div class="admin-brand">
+          <span class="brand__crest" aria-hidden="true">
+            <img src="assets/images/jrc-logo.svg" alt="" />
+          </span>
+          <div>
+            <strong style="font-family:var(--font-serif);font-size:0.98rem;display:block;">JURAGAN ADMIN</strong>
+            <span style="font-size:0.68rem;color:var(--jrc-ink-muted);">BY MARYAM KHADIJAH</span>
+          </div>
+        </div>
+
+        <nav class="admin-nav" aria-label="Navigasi Admin">
+          <button type="button" class="admin-nav__btn is-active" data-admin-tab="tabOverview">
+            <span>Ringkasan</span>
+          </button>
+          <button type="button" class="admin-nav__btn" data-admin-tab="tabOrders">
+            <span>Pesanan &amp; Kasir</span>
+            <span class="admin-nav__badge tnum" id="navOrdersBadge">0</span>
+          </button>
+          <button type="button" class="admin-nav__btn" data-admin-tab="tabMenus">
+            <span>Katalog Menu</span>
+            <span class="admin-nav__badge tnum" id="navMenuBadge">0</span>
+          </button>
+          <button type="button" class="admin-nav__btn" data-admin-tab="tabPromos">
+            <span>Promo &amp; Flash Sale</span>
+          </button>
+          <button type="button" class="admin-nav__btn" data-admin-tab="tabTeam">
+            <span>Akun &amp; Pelanggan</span>
+          </button>
+          <button type="button" class="admin-nav__btn" data-admin-tab="tabSettings">
+            <span>Pengaturan Toko</span>
+          </button>
+        </nav>
+      </div>
+
+      <div>
+        <div class="admin-sidebar__meta">
+          <strong style="display:block;color:var(--jrc-ink);" id="sidebarOperatorName">Admin Dapur</strong>
+          <span id="sidebarOperatorRole">admin@juragancanai.id</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="index.html" class="btn btn--outline" style="width:100%;font-size:0.8rem;">&larr; Lihat Toko</a>
+          <button type="button" class="btn btn--outline" id="adminLogoutBtn" style="width:100%;font-size:0.8rem;color:var(--jrc-danger);">Keluar</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1 class="admin-topbar__title" id="topbarTitle">Ringkasan Toko</h1>
+          <p class="admin-topbar__sub" id="topbarSubtitle">Statistik penjualan, antrian dapur, dan ringkasan stok menu hari ini.</p>
+        </div>
+        <div class="admin-topbar__actions">
+          <button type="button" class="btn btn--outline" id="refreshDashBtn" style="padding:8px 14px;font-size:0.8rem;">Muat Ulang</button>
+          <span class="db-pill" id="adminDbBadge">Memeriksa Penyimpanan...</span>
+        </div>
+      </div>
+
+      <!-- 1. RINGKASAN & STATISTIK -->
+      <section class="admin-tab-view is-active" id="tabOverview">
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-card--accent">
+            <div class="kpi-card__lbl">Pendapatan Bersih</div>
+            <div class="kpi-card__val tnum" id="kpiRevenue">Rp 0</div>
+            <div class="kpi-card__sub tnum" id="kpiRevenueSub">0 transaksi valid</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-card__lbl">Antrian Pesanan Aktif</div>
+            <div class="kpi-card__val tnum" id="kpiActiveQueue">0</div>
+            <div class="kpi-card__sub tnum" id="kpiQueueSub">0 pending · 0 diproses</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-card__lbl">Katalog Menu Aktif</div>
+            <div class="kpi-card__val tnum" id="kpiMenuCount">0</div>
+            <div class="kpi-card__sub tnum" id="kpiMenuSub">0 Flash Sale · 0 stok menipis</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-card__lbl">Rata-rata Order (AOV)</div>
+            <div class="kpi-card__val tnum" id="kpiAov">Rp 0</div>
+            <div class="kpi-card__sub tnum" id="kpiCompletionSub">Penyelesaian 0%</div>
+          </article>
+        </div>
+
+        <div class="dash-grid-main">
+          <section class="panel-box">
+            <div class="panel-box__head">
+              <h2 class="panel-box__title">Penjualan 7 Hari Terakhir</h2>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="status-tab is-active" data-chart-metric="revenue">Pendapatan</button>
+                <button type="button" class="status-tab" data-chart-metric="orders">Order</button>
+              </div>
+            </div>
+            <div class="chart-bars" id="dailyStatsChart"></div>
+            <div class="chart-foot tnum" id="dailyStatsFoot"></div>
+          </section>
+
+          <section class="panel-box">
+            <div class="panel-box__head">
+              <h2 class="panel-box__title">Antrian Dapur &amp; Stok Kritis</h2>
+              <button type="button" class="quick-btn" id="jumpOrdersBtn">Kelola Pesanan</button>
+            </div>
+            <div id="dashKitchenQueueBox"></div>
+            <div id="dashStockAlertBox" style="margin-top:12px;"></div>
+          </section>
+        </div>
+
+        <div class="dash-grid-equal">
+          <section class="panel-box">
+            <div class="panel-box__head">
+              <h2 class="panel-box__title">Performa per Kategori</h2>
+            </div>
+            <div class="breakdown-list" id="categoryBreakdownBox"></div>
+          </section>
+
+          <section class="panel-box">
+            <div class="panel-box__head">
+              <h2 class="panel-box__title">Transaksi Terbaru</h2>
+            </div>
+            <div id="adminRecentOrdersBox"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 2. PESANAN & KASIR -->
+      <section class="admin-tab-view" id="tabOrders">
+        <div class="orders-toolbar">
+          <div class="status-tabs" id="orderStatusTabs">
+            <button type="button" class="status-tab is-active" data-status-filter="all">Semua</button>
+            <button type="button" class="status-tab" data-status-filter="pending">Pending</button>
+            <button type="button" class="status-tab" data-status-filter="preparing">Dipanggang</button>
+            <button type="button" class="status-tab" data-status-filter="ready">Siap / Antar</button>
+            <button type="button" class="status-tab" data-status-filter="completed">Selesai</button>
+            <button type="button" class="status-tab" data-status-filter="cancelled">Dibatalkan</button>
+          </div>
+          <input id="adminOrderSearch" class="field-input" type="search" placeholder="Cari kode #JRC atau nama..." style="width:230px;padding:7px 12px;" />
+        </div>
+
+        <div class="orders-split">
+          <div class="order-cards-grid" id="adminOrdersGrid"></div>
+
+          <aside class="receipt-panel">
+            <h2 style="margin:0 0 14px;font-size:0.96rem;">Struk Pesanan</h2>
+            <div class="receipt-slot"></div>
+            <div class="receipt-paper" id="adminReceiptPaper"></div>
+            <button type="button" class="btn btn--primary" id="adminPrintReceiptBtn" style="width:100%;margin-top:14px;">Cetak Struk</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 3. KATALOG MENU (Full-Width Table + Modal Editor) -->
+      <section class="admin-tab-view" id="tabMenus">
+        <div class="panel-box">
+          <div class="panel-box__head">
+            <h2 class="panel-box__title">Daftar Menu (<span class="tnum" id="tableMenuCount">0</span>)</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input id="adminMenuSearch" class="field-input" type="search" placeholder="Cari nama menu..." style="width:200px;padding:7px 12px;" />
+              <select id="adminCategoryFilter" class="catalog-sort">
+                <option value="">Semua Kategori</option>
+                <option value="canai-gurih">Roti Canai Gurih</option>
+                <option value="canai-manis">Roti Canai Manis</option>
+                <option value="canai-glaze">Roti Canai Glaze</option>
+                <option value="minuman">Minuman Tarik</option>
+              </select>
+              <button type="button" class="btn btn--spice" id="openNewMenuModalBtn" style="padding:8px 16px;font-size:0.82rem;">+ Tambah Menu</button>
+            </div>
+          </div>
+
+          <div id="adminMenuEmpty" class="empty-panel" style="display:none;">
+            Tidak ada menu yang sesuai dengan filter.
+          </div>
+
+          <div class="table-wrap">
+            <table class="menu-table" id="adminMenuTable">
+              <thead>
+                <tr>
+                  <th>Foto</th>
+                  <th>Nama Menu</th>
+                  <th>Kategori</th>
+                  <th>Harga</th>
+                  <th>Stok</th>
+                  <th>Flash Sale</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminMenuTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROMO & FLASH SALE -->
+      <section class="admin-tab-view" id="tabPromos">
+        <div class="dash-grid-form">
+          <div class="panel-box">
+            <div class="panel-box__head">
+              <h2 class="panel-box__title">Buat Kode Voucher Baru</h2>
+            </div>
+            <form id="adminPromoForm" style="display:flex;flex-direction:column;gap:12px;">
+              <label class="field" style="margin:0;">
+                Kode Promo *
+                <input class="field-input" type="text" name="code" required placeholder="Contoh: HEMAT20" style="text-transform:uppercase;" />
+              </label>
+              <label class="field" style="margin:0;">
+                Keterangan Promo *
+                <input class="field-input" type="text" name="label" required placeholder="Diskon 20% Akhir Pekan" />
+              </label>
+              <div class="crud-form-grid">
+                <label class="field" style="margin:0;">
+                  Diskon (%)
+                  <input class="field-input" type="number" name="percent" min="0" max="90" value="10" />
+                </label>
+                <label class="field" style="margin:0;">
+                  Min. Belanja (Rp)
+                  <input class="field-input" type="number" name="minSubtotal" min="0" step="1000" value="30000" />
+                </label>
+              </div>
+              <label class="crud-check">
+                <input type="checkbox" name="freeDelivery" />
+                <span>Berikan Gratis Ongkir</span>
+              </label>
+              <button type="submit" class="btn btn--spice">Simpan Kode Promo</button>
+            </form>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-box__head">
+              <h2 class="panel-box__title">Daftar Kode Promo &amp; Voucher</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="menu-table">
+                <thead>
+                  <tr><th>Kode</th><th>Keterangan</th><th>Min. Belanja</th><th>Status</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="adminPromosBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. AKUN STAF & PELANGGAN -->
+      <section class="admin-tab-view" id="tabTeam">
+        <div class="dash-grid-form">
+          <div class="panel-box">
+            <div class="panel-box__head">
+              <h2 class="panel-box__title">Tambah Akun Staf / Admin</h2>
+            </div>
+            <form id="adminCreateUserForm" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="crud-form-grid">
+                <label class="field" style="margin:0;">Nama Depan * <input class="field-input" type="text" name="firstName" required /></label>
+                <label class="field" style="margin:0;">Nama Belakang <input class="field-input" type="text" name="lastName" /></label>
+              </div>
+              <label class="field" style="margin:0;">Email * <input class="field-input" type="email" name="email" required /></label>
+              <label class="field" style="margin:0;">Nomor WhatsApp <input class="field-input" type="tel" name="phone" placeholder="0812xxxxxxxx" /></label>
+              <div class="crud-form-grid">
+                <label class="field" style="margin:0;">
+                  Peran *
+                  <select class="field-input" name="role">
+                    <option value="staff">Staff Dapur / Kasir</option>
+                    <option value="admin">Admin / Owner</option>
+                    <option value="customer">Member Pelanggan</option>
+                  </select>
+                </label>
+                <label class="field" style="margin:0;">Password * <input class="field-input" type="password" name="password" minlength="6" required /></label>
+              </div>
+              <button type="submit" class="btn btn--spice">Buat Akun</button>
+            </form>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-box__head">
+              <h2 class="panel-box__title">Daftar Akun (<span class="tnum" id="teamAccountsCount">0</span>)</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="menu-table">
+                <thead>
+                  <tr><th>Nama</th><th>Kontak</th><th>Peran</th><th>Poin</th><th>Order</th><th>Belanja</th></tr>
+                </thead>
+                <tbody id="adminAccountsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PENGATURAN TOKO -->
+      <section class="admin-tab-view" id="tabSettings">
+        <div class="panel-box" style="max-width:640px;">
+          <div class="panel-box__head">
+            <h2 class="panel-box__title">Pengaturan Operasional Outlet</h2>
+          </div>
+          <form id="adminSettingsForm" style="display:flex;flex-direction:column;gap:14px;">
+            <label class="field" style="margin:0;">
+              Nama Outlet
+              <input class="field-input" type="text" name="outletName" required />
+            </label>
+            <div class="crud-form-grid">
+              <label class="field" style="margin:0;">
+                Jam Operasional
+                <input class="field-input" type="text" name="openHours" required />
+              </label>
+              <label class="field" style="margin:0;">
+                Nomor WhatsApp Outlet
+                <input class="field-input" type="text" name="whatsapp" required />
+              </label>
+            </div>
+            <div class="crud-form-grid">
+              <label class="field" style="margin:0;">
+                Biaya Ongkir Default (IDR)
+                <input class="field-input" type="number" name="deliveryFeeIdr" min="0" step="1000" required />
+              </label>
+              <label class="field" style="margin:0;">
+                Minimal Gratis Ongkir (IDR)
+                <input class="field-input" type="number" name="freeDeliveryMinIdr" min="0" step="5000" required />
+              </label>
+            </div>
+            <label class="crud-check">
+              <input type="checkbox" name="isOpen" />
+              <span>Outlet Sedang Buka &amp; Menerima Pesanan</span>
+            </label>
+            <div>
+              <button type="submit" class="btn btn--spice">Simpan Pengaturan Toko</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Clean Modal Editor for Add / Edit Menu -->
+  <div class="admin-modal-backdrop" id="menuEditorModal" role="dialog" aria-modal="true" aria-labelledby="crudFormHeading">
+    <div class="admin-modal">
+      <div class="panel-box__head">
+        <h2 class="panel-box__title" id="crudFormHeading">Tambah Menu Baru</h2>
+        <button type="button" class="quick-btn" id="closeMenuModalBtn">Tutup</button>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <span style="display:block;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--jrc-ink-muted);margin-bottom:6px;">
+          Isi Cepat Varian Asli
+        </span>
+        <div class="flavor-presets" id="flavorPresets"></div>
+      </div>
+
+      <form id="adminMenuForm">
+        <input type="hidden" name="editingId" id="editingMenuId" value="" />
+
+        <label class="photo-dropzone" for="menuPhotoFile">
+          <img id="menuPhotoPreview" class="photo-preview" alt="Pratinjau foto menu" />
+          <div id="photoDropText" style="font-size:0.82rem;color:var(--jrc-ink-soft);">
+            <strong>Klik untuk upload foto produk</strong> (PNG / JPG / WEBP, maks 5 MB)
+          </div>
+          <input id="menuPhotoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="sr-only" />
+        </label>
+
+        <label class="field">
+          Path / URL Foto
+          <input class="field-input" type="text" name="imageUrl" id="menuImageUrlInput" placeholder="assets/uploads/... atau assets/images/..." />
+        </label>
+
+        <div class="crud-form-grid">
+          <label class="field">
+            Nama Menu *
+            <input class="field-input" type="text" name="name" required placeholder="Contoh: Roti Canai Original" />
+          </label>
+          <label class="field">
+            Kategori *
+            <select class="field-input" name="categorySlug">
+              <option value="canai-gurih">Roti Canai Gurih</option>
+              <option value="canai-manis">Roti Canai Manis</option>
+              <option value="canai-glaze">Roti Canai Glaze</option>
+              <option value="minuman">Minuman Tarik</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="crud-form-grid">
+          <label class="field">
+            Harga Normal (IDR) *
+            <input class="field-input" type="number" name="priceIdr" min="1000" step="500" required />
+          </label>
+          <label class="field">
+            Harga Coret (opsional)
+            <input class="field-input" type="number" name="originalPriceIdr" min="0" step="500" value="0" />
+          </label>
+        </div>
+
+        <div class="crud-form-grid">
+          <label class="field">
+            Stok Porsi
+            <input class="field-input" type="number" name="stockQty" min="0" value="25" required />
+          </label>
+          <label class="field">
+            Badge (opsional)
+            <input class="field-input" type="text" name="badge" placeholder="Best Seller / Favorit" />
+          </label>
+        </div>
+
+        <div class="crud-form-grid" style="margin-bottom:14px;">
+          <label class="crud-check">
+            <input type="checkbox" name="isFlashSale" id="isFlashSaleCheck" />
+            <span>Aktifkan Flash Sale</span>
+          </label>
+          <label class="crud-check">
+            <input type="checkbox" name="isSpicy" />
+            <span>Menu Pedas / Kari</span>
+          </label>
+        </div>
+
+        <div id="flashPriceWrap" style="display:none;">
+          <label class="field">
+            Harga Flash Sale (harus &lt; harga normal)
+            <input class="field-input" type="number" name="flashPriceIdr" id="flashPriceInput" min="1000" step="500" />
+          </label>
+        </div>
+
+        <label class="field">
+          Deskripsi Singkat
+          <textarea class="field-input" name="description" rows="2" placeholder="Jelaskan tekstur, topping, atau kuah kari..."></textarea>
+        </label>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" class="btn btn--outline" id="cancelEditMenuBtn">Batal</button>
+          <button type="submit" class="btn btn--spice" id="submitMenuBtn">Simpan Menu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script defer src="js/api.js"></script>
+  <script defer src="js/shell.js"></script>
+  <script defer src="js/admin-page.js"></script>
+</body>
+</html>

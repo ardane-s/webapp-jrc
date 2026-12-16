@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 620">
+  <defs>
+    <linearGradient id="kitchenBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#35312d"/>
+      <stop offset="100%" stop-color="#171513"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" cx="55%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#f5c07a" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#171513" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="griddle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2c2a29"/>
+      <stop offset="50%" stop-color="#43403d"/>
+      <stop offset="100%" stop-color="#252322"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="620" fill="url(#kitchenBg)"/>
+  <rect width="480" height="620" fill="url(#warmGlow)"/>
+  <!-- Chef silhouette & white jacket -->
+  <path d="M96 420 C96 310 156 266 240 266 C324 266 384 310 384 420 L402 510 L78 510 Z" fill="#f7f4ef"/>
+  <!-- Dark apron -->
+  <path d="M168 308 L312 308 L334 510 L146 510 Z" fill="#1f2124"/>
+  <!-- Head & chef glasses/smile hint -->
+  <circle cx="242" cy="184" r="56" fill="#e5b18c"/>
+  <path d="M188 176 C192 128 292 128 296 176 C282 152 204 152 188 176 Z" fill="#2d231d"/>
+  <path d="M214 234 Q242 256 270 234 L274 274 L210 274 Z" fill="#d9a17a"/>
+  <!-- Hands tossing / folding fresh roti canai over griddle -->
+  <ellipse cx="240" cy="494" rx="190" ry="52" fill="url(#griddle)" stroke="#5b554e" stroke-width="4"/>
+  <!-- Golden Roti Canai on griddle -->
+  <ellipse cx="240" cy="482" rx="116" ry="34" fill="#e8af55"/>
+  <path d="M166 480 Q240 458 314 480" fill="none" stroke="#9e5a1b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M188 492 Q240 474 292 492" fill="none" stroke="#fae2a8" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Chef forearms & tongs/spatula -->
+  <path d="M138 354 L196 436" stroke="#e5b18c" stroke-width="26" stroke-linecap="round"/>
+  <path d="M342 344 L276 426" stroke="#e5b18c" stroke-width="26" stroke-linecap="round"/>
+  <path d="M276 426 L236 474" stroke="#b9bec4" stroke-width="7" stroke-linecap="round"/>
+  <path d="M196 436 L224 472" stroke="#b9bec4" stroke-width="6" stroke-linecap="round"/>
+  <!-- Rising warm steam wisps -->
+  <path d="M204 440 Q192 406 208 380" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="4" stroke-linecap="round"/>
+  <path d="M272 442 Q284 408 268 382" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="4" stroke-linecap="round"/>
+</svg>

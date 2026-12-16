@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640">
+  <defs>
+    <radialGradient id="bg5" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#352f29"/>
+      <stop offset="100%" stop-color="#171412"/>
+    </radialGradient>
+    <linearGradient id="tea5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2e2c9"/>
+      <stop offset="22%" stop-color="#cf8646"/>
+      <stop offset="100%" stop-color="#87481c"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="640" fill="url(#bg5)"/>
+  <ellipse cx="300" cy="492" rx="190" ry="52" fill="#0d0b0a" opacity="0.45"/>
+  <!-- Frothy Teh Tarik Glass -->
+  <path d="M210 184 L390 184 L364 476 C362 492 238 492 236 476 Z" fill="url(#tea5)" stroke="#d9d1c7" stroke-width="4" opacity="0.95"/>
+  <!-- Creamy foam top -->
+  <ellipse cx="300" cy="184" rx="90" ry="24" fill="#f7ebd8"/>
+  <circle cx="272" cy="182" r="8" fill="#ffffff" opacity="0.7"/>
+  <circle cx="318" cy="188" r="10" fill="#ffffff" opacity="0.65"/>
+  <circle cx="342" cy="178" r="6" fill="#ffffff" opacity="0.6"/>
+  <!-- Side roti canai snack plate -->
+  <ellipse cx="430" cy="488" rx="110" ry="42" fill="#e9e2d8"/>
+  <ellipse cx="426" cy="476" rx="76" ry="26" fill="#d9943e"/>
+  <path d="M376 476 Q426 456 476 476" fill="none" stroke="#f7d694" stroke-width="4" stroke-linecap="round"/>
+</svg>

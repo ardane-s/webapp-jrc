@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Local runtime state & uploaded test files
+server/local-store.json
+assets/uploads/
+
+# Supabase local temp
+supabase/.branches/
+supabase/.temp/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540">
+  <defs>
+    <radialGradient id="bg3" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#34302b"/>
+      <stop offset="100%" stop-color="#191614"/>
+    </radialGradient>
+    <linearGradient id="board3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b5d3b"/>
+      <stop offset="100%" stop-color="#5c3920"/>
+    </linearGradient>
+    <linearGradient id="crust3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2c46d"/>
+      <stop offset="100%" stop-color="#c67b29"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="540" fill="url(#bg3)"/>
+  <rect x="86" y="74" width="468" height="392" rx="34" fill="#0d0b0a" opacity="0.45"/>
+  <rect x="80" y="66" width="468" height="392" rx="32" fill="url(#board3)"/>
+  <!-- Sliced Roti Canai Telur Bawang -->
+  <g transform="translate(154 146)">
+    <rect x="0" y="0" width="128" height="108" rx="14" fill="url(#crust3)" stroke="#9b5617" stroke-width="3"/>
+    <rect x="140" y="0" width="128" height="108" rx="14" fill="url(#crust3)" stroke="#9b5617" stroke-width="3"/>
+    <rect x="0" y="120" width="128" height="108" rx="14" fill="url(#crust3)" stroke="#9b5617" stroke-width="3"/>
+    <rect x="140" y="120" width="128" height="108" rx="14" fill="url(#crust3)" stroke="#9b5617" stroke-width="3"/>
+    <!-- Egg & shallot flecks -->
+    <circle cx="48" cy="44" r="10" fill="#f7de7e"/>
+    <circle cx="198" cy="58" r="11" fill="#f7de7e"/>
+    <circle cx="72" cy="176" r="11" fill="#f7de7e"/>
+    <circle cx="206" cy="164" r="10" fill="#f7de7e"/>
+    <ellipse cx="78" cy="64" rx="11" ry="5" fill="#9c4252" transform="rotate(20 78 64)"/>
+    <ellipse cx="218" cy="186" rx="11" ry="5" fill="#9c4252" transform="rotate(-15 218 186)"/>
+    <circle cx="62" cy="160" r="4" fill="#4f8b38"/>
+    <circle cx="188" cy="42" r="4" fill="#4f8b38"/>
+  </g>
+  <!-- Sambal & Curry bowls -->
+  <circle cx="468" cy="164" r="46" fill="#ece5dc"/>
+  <circle cx="468" cy="164" r="36" fill="#cf3d24"/>
+  <circle cx="468" cy="306" r="46" fill="#ece5dc"/>
+  <circle cx="468" cy="306" r="36" fill="#cb7622"/>
+</svg>

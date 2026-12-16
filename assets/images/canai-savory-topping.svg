@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <radialGradient id="slateS" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#2c2825"/>
+      <stop offset="100%" stop-color="#141210"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#slateS)"/>
+  <circle cx="300" cy="230" r="176" fill="#0b0a09" opacity="0.45"/>
+  <circle cx="300" cy="222" r="172" fill="#f7f5f2"/>
+  <circle cx="300" cy="222" r="142" fill="none" stroke="#e4ded6" stroke-width="2"/>
+  <!-- Crispy roti canai base -->
+  <circle cx="300" cy="222" r="118" fill="#d9923d"/>
+  <!-- Fresh lettuce & mozzarella/beef/chicken savory topping -->
+  <path d="M210 185 Q245 140 300 148 Q355 140 390 185 Q350 220 300 212 Q250 220 210 185Z" fill="#4f8b38"/>
+  <ellipse cx="300" cy="222" rx="92" ry="64" fill="#6b341b"/>
+  <!-- Creamy mayo & melted mozzarella zig-zag -->
+  <path d="M224 202 Q262 184 300 202 T376 202" fill="none" stroke="#fff8e8" stroke-width="7" stroke-linecap="round"/>
+  <path d="M232 228 Q266 210 300 228 T368 228" fill="none" stroke="#fff8e8" stroke-width="7" stroke-linecap="round"/>
+  <path d="M248 254 Q274 238 300 254 T352 254" fill="none" stroke="#fff8e8" stroke-width="6" stroke-linecap="round"/>
+</svg>

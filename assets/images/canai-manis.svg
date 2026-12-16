@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+  <defs>
+    <radialGradient id="bg4" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#3c342e"/>
+      <stop offset="100%" stop-color="#1c1816"/>
+    </radialGradient>
+    <linearGradient id="canai4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3c573"/>
+      <stop offset="100%" stop-color="#bf7527"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#bg4)"/>
+  <ellipse cx="320" cy="216" rx="198" ry="152" fill="#0d0b0a" opacity="0.45"/>
+  <ellipse cx="320" cy="206" rx="194" ry="148" fill="#f2ece4"/>
+  <!-- Folded Sweet Roti Canai Keju Cokelat -->
+  <path d="M180 248 L320 112 L460 248 Q320 302 180 248 Z" fill="url(#canai4)" stroke="#8e4e14" stroke-width="3"/>
+  <path d="M225 224 Q320 164 415 224" fill="none" stroke="#4f2916" stroke-width="10" stroke-linecap="round"/>
+  <path d="M245 245 Q320 202 395 245" fill="none" stroke="#4f2916" stroke-width="7" stroke-linecap="round"/>
+  <!-- Grated cheese & milk drizzle -->
+  <g stroke="#f6d860" stroke-width="4" stroke-linecap="round">
+    <line x1="276" y1="186" x2="298" y2="176"/>
+    <line x1="308" y1="196" x2="336" y2="184"/>
+    <line x1="342" y1="178" x2="366" y2="190"/>
+    <line x1="292" y1="212" x2="318" y2="206"/>
+    <line x1="330" y1="212" x2="356" y2="204"/>
+  </g>
+  <path d="M236 196 Q320 250 404 196" fill="none" stroke="#fff5df" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+</svg>

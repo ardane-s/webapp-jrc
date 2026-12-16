@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c2927"/>
+      <stop offset="100%" stop-color="#171514"/>
+    </linearGradient>
+    <radialGradient id="bowl2" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#4e4b48"/>
+      <stop offset="100%" stop-color="#262422"/>
+    </radialGradient>
+    <radialGradient id="stew2" cx="45%" cy="45%" r="58%">
+      <stop offset="0%" stop-color="#c45c26"/>
+      <stop offset="100%" stop-color="#69260d"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg2)"/>
+  <ellipse cx="320" cy="212" rx="190" ry="145" fill="#090807" opacity="0.5"/>
+  <ellipse cx="320" cy="200" rx="184" ry="138" fill="url(#bowl2)" stroke="#5f5a55" stroke-width="4"/>
+  <ellipse cx="320" cy="200" rx="158" ry="116" fill="url(#stew2)"/>
+  <!-- Spiced lamb curry chunks & potatoes -->
+  <rect x="235" y="150" width="56" height="44" rx="14" fill="#6b341b" transform="rotate(-10 263 172)"/>
+  <rect x="315" y="142" width="60" height="48" rx="15" fill="#5e2a14" transform="rotate(8 345 166)"/>
+  <rect x="275" y="206" width="66" height="46" rx="14" fill="#73391e" transform="rotate(-5 308 229)"/>
+  <circle cx="230" cy="222" r="20" fill="#e2a648"/>
+  <circle cx="385" cy="218" r="22" fill="#d9973b"/>
+  <circle cx="372" cy="158" r="15" fill="#f0d9b5"/>
+  <!-- Herb sprigs -->
+  <path d="M292 178 Q314 146 346 136" stroke="#5b9640" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="326" cy="148" rx="10" ry="5" fill="#68ab48" transform="rotate(-25 326 148)"/>
+  <ellipse cx="348" cy="138" rx="10" ry="5" fill="#68ab48" transform="rotate(15 348 138)"/>
+</svg>

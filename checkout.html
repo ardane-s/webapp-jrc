@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Juragan Roti Canai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/menu-page.css" />
+  <link rel="stylesheet" href="css/checkout-page.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="navbar-container">
+      <a href="index.html" class="brand">
+        <span class="brand__crest" aria-hidden="true">
+          <img src="assets/images/jrc-logo.svg" alt="" />
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">JURAGAN ROTI CANAI</span>
+          <span class="brand__sub">BY MARYAM KHADIJAH</span>
+        </span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-links__link">Home</a></li>
+          <li>
+            <a href="index.html#flash-sale" class="nav-links__link">
+              <svg class="nav-flash-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2L4.5 13.5h6.1L9.6 22l9.9-12h-6.3L13.2 2Z" /></svg>
+              <span>Flash Sale</span>
+            </a>
+          </li>
+          <li><a href="index.html#about" class="nav-links__link">About</a></li>
+          <li><a href="menu.html" class="nav-links__link">Menu</a></li>
+          <li><a href="index.html#contact" class="nav-links__link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="account-pill" id="navAccountLink"><span id="navAccountLabel">Masuk</span></a>
+        <button type="button" class="cart-btn" id="cartToggleBtn" aria-label="Buka keranjang">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7L6 7Z" /></svg>
+          <span class="cart-btn__badge tnum is-empty" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <a href="menu.html">Menu</a> <span>/</span> <strong>Checkout</strong>
+    </nav>
+
+    <div class="checkout-steps">
+      <span class="checkout-step is-active"><span class="checkout-step__num">1</span> Tinjau Keranjang</span>
+      <span class="checkout-step is-active"><span class="checkout-step__num">2</span> Pengiriman &amp; Pembayaran</span>
+      <span class="checkout-step"><span class="checkout-step__num">3</span> Lacak Pesanan</span>
+    </div>
+
+    <div class="checkout-grid">
+      <div>
+        <section class="checkout-panel">
+          <h1 class="checkout-panel__title">Daftar Pesanan</h1>
+          <p class="checkout-panel__sub">Periksa jumlah porsi atau tambahkan kode promo sebelum konfirmasi.</p>
+
+          <div class="cart-table-head">
+            <span>Menu</span>
+            <span>Harga</span>
+            <span>Jumlah</span>
+            <span>Subtotal</span>
+          </div>
+          <div id="checkoutCartRows"></div>
+
+          <div class="promo-inline">
+            <div class="promo-inline__group">
+              <input id="promoCodeInput" class="field-input" type="text" placeholder="Kode promo (CANAI10)" style="width:185px;" />
+              <button type="button" class="btn btn--outline" id="applyPromoBtn">Terapkan</button>
+            </div>
+            <button type="button" class="filter-reset" id="clearCartBtn" style="text-decoration:underline;">Kosongkan Keranjang</button>
+          </div>
+          <div id="promoFeedback" style="font-size:0.78rem;margin-top:8px;"></div>
+        </section>
+
+        <form id="checkoutForm">
+          <section class="checkout-panel">
+            <h2 class="checkout-panel__title">Informasi Pemesan &amp; Pengiriman</h2>
+            <p class="checkout-panel__sub">Kami mengirimkan notifikasi status masak melalui WhatsApp.</p>
+
+            <div class="field-grid">
+              <label class="field">Nama Lengkap <input class="field-input" type="text" name="customerName" required placeholder="Contoh: Raka Wijaya" /></label>
+              <label class="field">Nomor WhatsApp <input class="field-input" type="tel" name="customerPhone" required placeholder="0812xxxxxxxx" /></label>
+            </div>
+
+            <div class="choice-list" style="margin-bottom:14px;">
+              <label class="choice-card">
+                <span class="choice-card__left"><input type="radio" name="orderType" value="delivery" checked /> Antar ke Alamat (Kurir Outlet)</span>
+                <span style="font-size:0.78rem;color:var(--jrc-ink-muted);">Rp 8.000 (Gratis &gt; Rp 75rb)</span>
+              </label>
+              <label class="choice-card">
+                <span class="choice-card__left"><input type="radio" name="orderType" value="pickup" /> Ambil Langsung di Outlet</span>
+                <span style="font-size:0.78rem;color:var(--jrc-cardamom);font-weight:600;">Gratis</span>
+              </label>
+            </div>
+
+            <div id="deliveryAddressWrap">
+              <label class="field">Alamat Pengiriman Lengkap <textarea class="field-input" name="address" rows="2" placeholder="Jalan, nomor rumah, patokan..."></textarea></label>
+            </div>
+
+            <label class="field" style="margin-bottom:0;">Catatan Tambahan <input class="field-input" type="text" name="notes" placeholder="Contoh: Kuah kari pisah, sambal ekstra" /></label>
+          </section>
+
+          <section class="checkout-panel">
+            <h2 class="checkout-panel__title">Metode Pembayaran</h2>
+            <p class="checkout-panel__sub">Pilih metode pembayaran yang paling nyaman untuk Anda.</p>
+
+            <div class="choice-list">
+              <label class="choice-card">
+                <span class="choice-card__left"><input type="radio" name="paymentMethod" value="qris" checked /> QRIS Instan (GoPay, OVO, Dana, M-Banking)</span>
+                <span style="font-size:0.74rem;font-weight:700;color:var(--jrc-cardamom);">Otomatis</span>
+              </label>
+              <label class="choice-card">
+                <span class="choice-card__left"><input type="radio" name="paymentMethod" value="va" /> Transfer Bank / Virtual Account</span>
+                <span style="font-size:0.74rem;color:var(--jrc-ink-muted);">BCA · Mandiri · BNI</span>
+              </label>
+              <label class="choice-card">
+                <span class="choice-card__left"><input type="radio" name="paymentMethod" value="cash" /> Bayar Tunai di Tempat (COD / Kasir)</span>
+                <span style="font-size:0.74rem;color:var(--jrc-ink-muted);">Tunai</span>
+              </label>
+            </div>
+          </section>
+        </form>
+      </div>
+
+      <aside class="summary-card">
+        <h2 class="checkout-panel__title" style="margin-bottom:14px;">Ringkasan Pembayaran</h2>
+        <div class="summary-row"><span>Jumlah Item</span><span class="tnum" id="sumQty">0 item</span></div>
+        <div class="summary-row"><span>Subtotal</span><span class="tnum" id="sumSubtotal">Rp 0</span></div>
+        <div class="summary-row"><span>Diskon Promo</span><span class="tnum" id="sumDiscount" style="color:var(--jrc-cardamom);">Rp 0</span></div>
+        <div class="summary-row"><span>Ongkos Kirim</span><span class="tnum" id="sumDelivery">Rp 0</span></div>
+        <div class="summary-row summary-row--total"><span>Total Bayar</span><span class="tnum" id="sumTotal">Rp 0</span></div>
+
+        <button type="submit" form="checkoutForm" class="btn btn--primary" id="submitOrderBtn" style="width:100%;margin-top:18px;height:46px;border-radius:999px;">
+          Bayar Sekarang
+        </button>
+        <p style="margin:12px 0 0;font-size:0.74rem;color:var(--jrc-ink-muted);text-align:center;">
+          Pesanan langsung diteruskan ke antrian dapur Juragan Roti Canai.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <script defer src="js/api.js"></script>
+  <script defer src="js/shell.js"></script>
+  <script defer src="js/checkout-page.js"></script>
+</body>
+</html>

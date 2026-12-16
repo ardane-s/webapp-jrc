@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <radialGradient id="bg1" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#3a332d"/>
+      <stop offset="100%" stop-color="#1d1916"/>
+    </radialGradient>
+    <radialGradient id="plate1" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#faf6f0"/>
+      <stop offset="100%" stop-color="#ded6cb"/>
+    </radialGradient>
+    <radialGradient id="canai1" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#f3c677"/>
+      <stop offset="65%" stop-color="#d8923b"/>
+      <stop offset="100%" stop-color="#9e5a1b"/>
+    </radialGradient>
+    <radialGradient id="curry1" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#d97b24"/>
+      <stop offset="100%" stop-color="#8c3b10"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg1)"/>
+  <ellipse cx="320" cy="212" rx="210" ry="156" fill="#0e0c0a" opacity="0.45"/>
+  <ellipse cx="320" cy="202" rx="205" ry="150" fill="url(#plate1)"/>
+  <ellipse cx="320" cy="202" rx="168" ry="120" fill="none" stroke="#c9bfb2" stroke-width="2"/>
+  <!-- Layered Roti Canai -->
+  <g transform="translate(260 212)">
+    <ellipse cx="0" cy="6" rx="108" ry="82" fill="#703e12" opacity="0.35"/>
+    <ellipse cx="0" cy="0" rx="106" ry="80" fill="url(#canai1)"/>
+    <path d="M-74,-12 C-52,-48 38,-56 70,-16 C92,12 52,58 -12,56 C-56,54 -84,22 -74,-12Z" fill="none" stroke="#f9dfa6" stroke-width="4" opacity="0.65"/>
+    <path d="M-46,-6 C-30,-30 22,-34 44,-8 C58,10 34,36 -6,36 C-34,34 -54,14 -46,-6Z" fill="none" stroke="#8b4b16" stroke-width="3.2" opacity="0.55"/>
+    <path d="M-20,-4 C-10,-16 12,-18 22,-4 C28,6 16,18 -2,18" fill="none" stroke="#fbe7b8" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="-32" cy="-26" rx="16" ry="8" fill="#7a3e10" opacity="0.4"/>
+    <ellipse cx="36" cy="20" rx="20" ry="9" fill="#6b340c" opacity="0.35"/>
+  </g>
+  <!-- Curry Bowl -->
+  <g transform="translate(418 148)">
+    <circle cx="0" cy="6" r="64" fill="#1b1510" opacity="0.32"/>
+    <circle cx="0" cy="0" r="62" fill="#ede6dc" stroke="#c7bdb0" stroke-width="3"/>
+    <circle cx="0" cy="0" r="50" fill="url(#curry1)"/>
+    <path d="M-18,-10 Q0,-22 20,-8" fill="none" stroke="#f5d9a8" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <circle cx="8" cy="6" r="6" fill="#4f8b38"/>
+    <circle cx="-10" cy="-6" r="5" fill="#5da043"/>
+  </g>
+</svg>

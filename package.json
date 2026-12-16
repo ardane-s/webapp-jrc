@@ -1,0 +1,14 @@
+{
+  "name": "juragan-roti-canai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juragan Roti Canai web application built with plain HTML, CSS, JS, Node.js, and PostgreSQL",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "db:init": "node server/init-db.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

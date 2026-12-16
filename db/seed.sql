@@ -1,0 +1,38 @@
+-- Initial database seed (Categories, Original Menu Catalog, and Default Accounts)
+
+INSERT INTO categories (slug, name, sort_order) VALUES
+  ('canai-gurih', 'Roti Canai Gurih', 1),
+  ('canai-manis', 'Roti Canai Manis', 2),
+  ('canai-glaze', 'Roti Canai Glaze', 3),
+  ('minuman', 'Minuman Tarik', 4)
+ON CONFLICT (slug) DO NOTHING;
+
+-- SHA-256 of 'juragan123' and 'admin123'
+INSERT INTO users (first_name, last_name, email, phone, password_hash, role, points)
+VALUES
+  ('Raka', 'Wijaya', 'member@juragancanai.id', '081299887766', '7a4c6e3b1cb1f9e3483f8f9b7aa3224ff7b61df2f729591d4fa1f9397754f51b', 'customer', 0),
+  ('Admin', 'Dapur JRC', 'admin@juragancanai.id', '081100223344', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'admin', 0)
+ON CONFLICT (email) DO NOTHING;
+
+INSERT INTO menu_items (
+  category_id, slug, name, description, story, price_idr, original_price_idr,
+  is_flash_sale, flash_price_idr, stock_qty, image_url, badge, prep_minutes,
+  calories_kcal, protein_g, carbs_g, fat_g, ingredients, allergens, is_spicy, rating, review_count, is_available
+) VALUES
+  ((SELECT id FROM categories WHERE slug = 'canai-gurih'), 'roti-canai-original', 'Roti Canai Original', 'Roti canai tebar tangan berlapis renyah dengan mentega ghee asli dan kuah kari hangat.', 'Resep asli keluarga Maryam Khadijah sejak 2018.', 12000, 15000, TRUE, 10000, 40, 'assets/images/canai-stack.svg', 'Best Seller', 8, 340, 9, 44, 14, 'Tepung Terigu, Mentega Ghee, Susu', 'Gluten, Susu', FALSE, 4.9, 142, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'canai-gurih'), 'roti-canai-kari', 'Roti Canai Kari', 'Disajikan bersama semangkuk kuah kari 14 rempah Nusantara yang kental dan harum kapulaga.', 'Kuah kari dimasak perlahan 3 jam dengan rempah harian.', 16000, 19000, TRUE, 13500, 32, 'assets/images/canai-kari-platter.svg', 'Favorit Kari', 10, 410, 14, 46, 18, 'Adonan Canai, Kuah Kari 14 Rempah', 'Gluten, Susu', TRUE, 4.9, 118, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'canai-gurih'), 'roti-canai-mozzarela', 'Roti Canai Mozzarela', 'Isian keju mozzarella tarik melimpah di dalam lipatan roti canai hangat.', 'Keju mozzarella pilihan yang meleleh sempurna.', 22000, 0, FALSE, 0, 24, 'assets/images/canai-savory-topping.svg', 'Keju Lumer', 12, 460, 18, 42, 23, 'Adonan Canai, Keju Mozzarella', 'Gluten, Susu', FALSE, 4.8, 89, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'canai-gurih'), 'roti-canai-beef', 'Roti Canai Beef', 'Paduan daging sapi cincang berbumbu lada hitam, telur dadar, dan kuah kari spesial.', 'Terinspirasi martabak canai klasik dengan daging sapi premium.', 25000, 28000, TRUE, 21000, 20, 'assets/images/canai-kari-kambing.svg', 'Menu Spesial', 14, 510, 24, 44, 25, 'Adonan Canai, Daging Sapi, Telur', 'Gluten, Telur, Susu', TRUE, 4.9, 96, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'canai-gurih'), 'roti-canai-chicken', 'Roti Canai Chicken', 'Roti canai gurih berisi suwiran ayam bumbu rempah dan irisan daun bawang segar.', 'Pilihan praktis mengenyangkan untuk keluarga.', 23000, 0, FALSE, 0, 26, 'assets/images/canai-telur.svg', 'Gurih', 13, 470, 22, 43, 21, 'Adonan Canai, Ayam Bumbu Kari, Telur', 'Gluten, Telur, Susu', FALSE, 4.8, 74, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'canai-manis'), 'roti-canai-coklat', 'Roti Canai Coklat', 'Lelehan cokelat meses dan saus cokelat hangat berpadu kerenyahan canai.', 'Varian manis terlaris pendamping teh tarik.', 15000, 0, FALSE, 0, 35, 'assets/images/canai-choco.svg', 'Favorit Manis', 9, 390, 9, 52, 16, 'Adonan Canai, Meses Cokelat, Susu', 'Gluten, Susu, Kedelai', FALSE, 4.9, 108, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'canai-manis'), 'roti-canai-choco-crunchy', 'Roti Canai Choco Crunchy', 'Selai cokelat renyah berlapis malt crisp di atas roti canai panggang karamel.', 'Sensasi ganda garingnya lapisan canai dan choco malt.', 18000, 21000, TRUE, 15000, 28, 'assets/images/canai-choco.svg', 'Renyah', 10, 430, 10, 55, 19, 'Adonan Canai, Selai Cokelat Crunchy', 'Gluten, Susu, Kacang', FALSE, 4.9, 85, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'canai-manis'), 'roti-canai-oreo', 'Roti Canai Oreo', 'Taburan remahan biskuit cokelat hitam dan krim vanila di atas canai lembut.', 'Kombinasi manis-creamy favorit segala usia.', 17000, 0, FALSE, 0, 30, 'assets/images/canai-choco.svg', 'Populer', 10, 420, 9, 56, 18, 'Adonan Canai, Biskuit Cokelat, Susu', 'Gluten, Susu, Kedelai', FALSE, 4.8, 67, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'canai-manis'), 'roti-canai-milo', 'Roti Canai Milo', 'Taburan bubuk cokelat malt Milo melimpah dengan siraman susu kental manis.', 'Terinspirasi canai kopitiam klasik kaya aroma malt.', 16000, 0, FALSE, 0, 30, 'assets/images/canai-manis.svg', 'Favorit Anak', 9, 405, 10, 54, 16, 'Adonan Canai, Milo, Susu Kental Manis', 'Gluten, Susu', FALSE, 4.8, 79, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'canai-manis'), 'roti-canai-keju', 'Roti Canai Keju', 'Parutan keju cheddar melimpah berpadu susu kental manis di atas canai garing.', 'Perpaduan gurihnya cheddar dan manis lembut susu.', 16000, 0, FALSE, 0, 34, 'assets/images/canai-manis.svg', 'Klasik', 9, 410, 12, 46, 19, 'Adonan Canai, Keju Cheddar, Susu', 'Gluten, Susu', FALSE, 4.8, 91, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'canai-manis'), 'roti-canai-keju-coklat', 'Roti Canai Keju - Coklat', 'Duet klasik keju cheddar parut dan cokelat lumer dengan gula palem tipis.', 'Menu favorit keluarga yang memadukan gurih dan manis.', 19000, 0, FALSE, 0, 28, 'assets/images/canai-manis.svg', 'Best Seller', 10, 445, 12, 52, 20, 'Adonan Canai, Keju Cheddar, Cokelat', 'Gluten, Susu, Kedelai', FALSE, 4.9, 130, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'canai-glaze'), 'roti-canai-green-tea', 'Roti Canai Green Tea', 'Glaze matcha Jepang lembut dengan aroma teh hijau autentik di atas canai tipis.', 'Racikan glaze matcha creamy yang seimbang.', 18000, 0, FALSE, 0, 22, 'assets/images/canai-glaze.svg', 'Matcha', 10, 400, 9, 50, 18, 'Adonan Canai, Glaze Matcha, Almond', 'Gluten, Susu, Kacang', FALSE, 4.8, 58, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'canai-glaze'), 'roti-canai-tiramisu', 'Roti Canai Tiramisu', 'Saus glaze tiramisu lembut beraroma kopi dan taburan cokelat bubuk halus.', 'Sentuhan dessert modern di atas roti canai hangat.', 18000, 0, FALSE, 0, 22, 'assets/images/canai-glaze.svg', 'Kopi Krim', 10, 410, 9, 51, 19, 'Adonan Canai, Glaze Tiramisu, Kakao', 'Gluten, Susu', FALSE, 4.9, 64, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'canai-glaze'), 'roti-canai-vanilla', 'Roti Canai Vanilla', 'Glaze susu vanila yang ringan, wangi, dan lembut melapisi canai panggang.', 'Pilihan manis ringan teman minum teh atau kopi.', 17000, 0, FALSE, 0, 25, 'assets/images/canai-glaze.svg', 'Lembut', 9, 385, 8, 49, 17, 'Adonan Canai, Glaze Vanila, Mentega', 'Gluten, Susu', FALSE, 4.7, 49, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'minuman'), 'teh-tarik-juragan', 'Teh Tarik Juragan', 'Teh hitam pekat ditarik manual bersama susu evaporasi hingga berbusa halus.', 'Minuman wajib pendamping roti canai hangat.', 12000, 0, FALSE, 0, 45, 'assets/images/teh-tarik-canai.svg', 'Minuman Favorit', 5, 190, 5, 28, 6, 'Teh Hitam, Susu Evaporasi, Susu Manis', 'Susu', FALSE, 4.9, 112, TRUE),
+  ((SELECT id FROM categories WHERE slug = 'minuman'), 'kopi-tarik-aceh', 'Kopi Tarik Aceh', 'Seduhan kopi robusta Aceh saring berpadu susu creamy dengan buih lembut.', 'Disaring kain tradisional untuk rasa kopi lembut.', 15000, 0, FALSE, 0, 30, 'assets/images/teh-tarik-canai.svg', 'Kopi Susu', 6, 180, 4, 24, 7, 'Kopi Robusta Aceh, Susu, Gula Aren', 'Susu', FALSE, 4.8, 63, TRUE)
+ON CONFLICT (slug) DO NOTHING;

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <radialGradient id="slateG" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#2c2925"/>
+      <stop offset="100%" stop-color="#141210"/>
+    </radialGradient>
+    <radialGradient id="glazeCream" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#d8be90"/>
+      <stop offset="100%" stop-color="#b59461"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#slateG)"/>
+  <circle cx="300" cy="230" r="176" fill="#090807" opacity="0.45"/>
+  <circle cx="300" cy="222" r="172" fill="#f7f5f2"/>
+  <circle cx="300" cy="222" r="142" fill="none" stroke="#e4ded6" stroke-width="2"/>
+  <!-- Golden crust edge -->
+  <circle cx="300" cy="222" r="118" fill="#cf8a38"/>
+  <!-- Creamy Tiramisu / Vanilla / Green Tea glaze -->
+  <circle cx="300" cy="222" r="106" fill="url(#glazeCream)"/>
+  <path d="M235 204 Q295 178 355 212" fill="none" stroke="#efe1c6" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <path d="M245 244 Q305 268 362 238" fill="none" stroke="#9e7a47" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+</svg>

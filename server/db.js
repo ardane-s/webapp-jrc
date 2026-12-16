@@ -10,6 +10,7 @@ function buildPoolConfig() {
     const isSupabase = /supabase\.(co|com)/i.test(process.env.DATABASE_URL);
     return {
       connectionString: process.env.DATABASE_URL,
+      connectionTimeoutMillis: 8000,
       ...(isSupabase ? { ssl: { rejectUnauthorized: false } } : {})
     };
   }

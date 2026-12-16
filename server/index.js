@@ -114,6 +114,7 @@ function loadLocalStore() {
 const localStore = loadLocalStore();
 
 function saveLocalStore() {
+  if (process.env.VERCEL) return;
   try {
     fs.writeFileSync(LOCAL_STORE_PATH, JSON.stringify(localStore, null, 2), 'utf8');
   } catch (err) {
@@ -471,7 +472,6 @@ async function handleApi(req, res, url) {
       return sendJson(res, 400, { error: 'Ukuran gambar maksimal 5 MB.' });
     }
 
-    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
     const safeBase = String(body.fileName || 'menu')
       .replace(/\.[^.]+$/, '')
       .toLowerCase()
@@ -483,17 +483,33 @@ async function handleApi(req, res, url) {
 
     const supabaseAdmin = await getSupabaseAdminClient();
     if (supabaseAdmin) {
-      const { error: upErr } = await supabaseAdmin.storage
+      let { error: upErr } = await supabaseAdmin.storage
         .from('menu-images')
         .upload(fileName, buffer, { contentType: mimeType, upsert: false });
-      if (!upErr) {
+
+      if (upErr && /bucket.*not found/i.test(upErr.message || '')) {
+        await supabaseAdmin.storage.createBucket('menu-images', { public: true }).catch(() => {});
+        const retry = await supabaseAdmin.storage
+          .from('menu-images')
+          .upload(fileName, buffer, { contentType: mimeType, upsert: false });
+        upErr = retry.error;
+      }
+
+      if (upErr) {
+        if (process.env.VERCEL) {
+          return sendJson(res, 500, { error: `Upload Supabase Storage gagal: ${upErr.message}` });
+        }
+      } else {
         const { data: pubData } = supabaseAdmin.storage.from('menu-images').getPublicUrl(fileName);
         if (pubData?.publicUrl) {
           return sendJson(res, 201, { source: 'supabase-storage', imageUrl: pubData.publicUrl });
         }
       }
+    } else if (process.env.VERCEL) {
+      return sendJson(res, 500, { error: 'SUPABASE_SECRET_KEY belum terpasang di Environment Variables Vercel.' });
     }
 
+    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
     fs.writeFileSync(path.join(UPLOADS_DIR, fileName), buffer);
 
     return sendJson(res, 201, { source: 'local-uploads', imageUrl: `assets/uploads/${fileName}` });

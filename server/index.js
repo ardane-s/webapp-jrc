@@ -4,6 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { ROOT_DIR, loadEnv } from './env.js';
 import { queryDb, getLastDbError } from './db.js';
+import { getSupabasePublicConfig, getSupabaseAdminClient } from './supabase.js';
 import { FALLBACK_CATEGORIES, FALLBACK_MENU_ITEMS } from './fallback-data.js';
 
 loadEnv();
@@ -170,6 +171,16 @@ function getSessionId(req) {
 }
 
 function readJsonBody(req, maxBytes = 6 * 1024 * 1024) {
+  if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+    return Promise.resolve(req.body);
+  }
+  if (typeof req.body === 'string') {
+    try {
+      return Promise.resolve(req.body.trim() ? JSON.parse(req.body) : {});
+    } catch {
+      return Promise.reject(new Error('Invalid JSON body'));
+    }
+  }
   return new Promise((resolve, reject) => {
     let body = '';
     req.on('data', (chunk) => {
@@ -435,6 +446,15 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { ok: true, database: 'fallback', message: getLastDbError() || 'Mode lokal aktif (JSON Store)' });
   }
 
+  if (req.method === 'GET' && pathname === '/api/supabase/config') {
+    const cfg = getSupabasePublicConfig();
+    return sendJson(res, 200, {
+      configured: Boolean(cfg.url && cfg.publishableKey),
+      url: cfg.url,
+      publishableKey: cfg.publishableKey
+    });
+  }
+
   // ADMIN-ONLY PHOTO UPLOAD -> Saves file directly to assets/uploads/
   if (pathname === '/api/upload' && req.method === 'POST') {
     if (!requireAdmin(req, res)) return;
@@ -459,9 +479,24 @@ async function handleApi(req, res, url) {
       .replace(/^-|-$/g, '')
       .slice(0, 32) || 'menu';
     const fileName = `${safeBase}-${Date.now()}.${ext}`;
+    const mimeType = ext === 'svg' ? 'image/svg+xml' : `image/${ext === 'jpg' ? 'jpeg' : ext}`;
+
+    const supabaseAdmin = await getSupabaseAdminClient();
+    if (supabaseAdmin) {
+      const { error: upErr } = await supabaseAdmin.storage
+        .from('menu-images')
+        .upload(fileName, buffer, { contentType: mimeType, upsert: false });
+      if (!upErr) {
+        const { data: pubData } = supabaseAdmin.storage.from('menu-images').getPublicUrl(fileName);
+        if (pubData?.publicUrl) {
+          return sendJson(res, 201, { source: 'supabase-storage', imageUrl: pubData.publicUrl });
+        }
+      }
+    }
+
     fs.writeFileSync(path.join(UPLOADS_DIR, fileName), buffer);
 
-    return sendJson(res, 201, { imageUrl: `assets/uploads/${fileName}` });
+    return sendJson(res, 201, { source: 'local-uploads', imageUrl: `assets/uploads/${fileName}` });
   }
 
   // MENU LIST & FILTERING
@@ -1392,21 +1427,25 @@ function serveStatic(req, res, url) {
   });
 }
 
-const server = http.createServer(async (req, res) => {
-  try {
-    const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-    if (url.pathname.startsWith('/api/')) {
-      return await handleApi(req, res, url);
-    }
-    return serveStatic(req, res, url);
-  } catch (error) {
-    console.error('Request error:', error);
-    if (!res.headersSent) {
-      sendJson(res, 500, { error: error.message || 'Internal server error' });
-    }
-  }
-});
+export { handleApi, sendJson };
 
-server.listen(PORT, () => {
-  console.log(`Juragan Roti Canai server listening at http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  const server = http.createServer(async (req, res) => {
+    try {
+      const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+      if (url.pathname.startsWith('/api/')) {
+        return await handleApi(req, res, url);
+      }
+      return serveStatic(req, res, url);
+    } catch (error) {
+      console.error('Request error:', error);
+      if (!res.headersSent) {
+        sendJson(res, 500, { error: error.message || 'Internal server error' });
+      }
+    }
+  });
+
+  server.listen(PORT, () => {
+    console.log(`Juragan Roti Canai server listening at http://localhost:${PORT}`);
+  });
+}

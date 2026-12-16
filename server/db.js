@@ -7,7 +7,11 @@ let lastDbError = null;
 
 function buildPoolConfig() {
   if (process.env.DATABASE_URL) {
-    return { connectionString: process.env.DATABASE_URL };
+    const isSupabase = /supabase\.(co|com)/i.test(process.env.DATABASE_URL);
+    return {
+      connectionString: process.env.DATABASE_URL,
+      ...(isSupabase ? { ssl: { rejectUnauthorized: false } } : {})
+    };
   }
   return {
     host: process.env.PGHOST || '127.0.0.1',

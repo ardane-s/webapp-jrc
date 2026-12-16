@@ -10,7 +10,6 @@ ON CONFLICT (slug) DO NOTHING;
 -- SHA-256 of 'juragan123' and 'admin123'
 INSERT INTO users (first_name, last_name, email, phone, password_hash, role, points)
 VALUES
-  ('Raka', 'Wijaya', 'member@juragancanai.id', '081299887766', '7a4c6e3b1cb1f9e3483f8f9b7aa3224ff7b61df2f729591d4fa1f9397754f51b', 'customer', 0),
   ('Admin', 'Dapur JRC', 'admin@juragancanai.id', '081100223344', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'admin', 0)
 ON CONFLICT (email) DO NOTHING;
 

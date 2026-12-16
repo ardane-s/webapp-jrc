@@ -9,6 +9,10 @@
     "db:init": "node server/init-db.js"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "supabase": "^3.6.0"
   }
 }
